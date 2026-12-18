@@ -1,0 +1,52 @@
+feature,group,description,causal_window,dtype,train_missing_pct,train_mean,train_std
+CGM_clean,CGM (current/ffill),"Current CGM (mg/dL), bounded causal ffill <= 30 min",t (ffill<=30m),float64,0.0,177.4544,52.7034
+cgm_missing_flag,CGM quality,1 if raw CGM was missing at time t before ffill,t,int64,0.0,0.0,0.0
+cgm_missing_streak,CGM quality,Consecutive missing raw CGM 5-min steps up to t,<=t,int64,0.0,0.0,0.0
+cgm_lag_15m,CGM lag,CGM_clean 15 min prior (shift 3),t-15m,float64,0.67,168.264,54.1497
+cgm_lag_30m,CGM lag,CGM_clean 30 min prior (shift 6),t-30m,float64,0.87,162.434,55.0686
+cgm_lag_60m,CGM lag,CGM_clean 60 min prior (shift 12),t-60m,float64,1.02,157.8556,54.792
+cgm_delta_15m,CGM trend,CGM_clean(t) - CGM_clean(t-15m),"[t-15m, t]",float64,0.67,9.0446,19.0924
+cgm_delta_30m,CGM trend,CGM_clean(t) - CGM_clean(t-30m),"[t-30m, t]",float64,0.87,14.9237,28.9997
+cgm_delta_60m,CGM trend,CGM_clean(t) - CGM_clean(t-60m),"[t-60m, t]",float64,1.02,19.4338,42.8109
+cgm_roc_15m,CGM trend,Glucose rate of change over prior 15 min (mg/dL/min),"[t-15m, t]",float64,0.67,0.603,1.2728
+cgm_accel_15m,CGM trend,Second difference of CGM over 15-min intervals,"[t-30m, t]",float64,0.93,3.1762,20.7587
+cgm_above_target,CGM clinical,"max(CGM_clean - 110, 0) mg/dL above Control-IQ target",t,float64,0.0,68.8129,50.5678
+cgm_roll_mean_30m,CGM rolling,Prior 30-min rolling mean of CGM_clean (shifted 1),"[t-35m, t-5m]",float64,0.35,168.0003,53.4314
+cgm_roll_std_30m,CGM rolling,Prior 30-min rolling std of CGM_clean (shifted 1),"[t-35m, t-5m]",float64,0.53,9.275,7.1773
+cgm_roll_mean_1h,CGM rolling,Prior 1-hour rolling mean of CGM_clean (shifted 1),"[t-65m, t-5m]",float64,0.3,163.8135,52.6143
+cgm_roll_std_1h,CGM rolling,Prior 1-hour rolling std of CGM_clean (shifted 1),"[t-65m, t-5m]",float64,0.43,13.9203,9.6448
+cgm_roll_min_1h,CGM rolling,Prior 1-hour rolling min of CGM_clean (shifted 1),"[t-65m, t-5m]",float64,0.3,144.355,51.656
+cgm_roll_max_1h,CGM rolling,Prior 1-hour rolling max of CGM_clean (shifted 1),"[t-65m, t-5m]",float64,0.3,185.8825,54.072
+cgm_roll_mean_3h,CGM rolling,Prior 3-hour rolling mean of CGM_clean (shifted 1),"[t-185m, t-5m]",float64,0.11,156.5283,44.1876
+cgm_roll_std_3h,CGM rolling,Prior 3-hour rolling std of CGM_clean (shifted 1),"[t-185m, t-5m]",float64,0.19,26.324,15.6512
+carbs,Meal input,"Announced meal carbohydrates at time t (g, missing->0)",t,float64,0.0,12.8109,20.57
+has_carbs,Meal input,Binary indicator (carbs > 0) at time t,t,float64,0.0,0.4327,0.4955
+carbs_sum_past_1h,Meal history,Sum of announced carbs over prior 1h (shifted 1),"[t-65m, t-5m]",float64,0.0,3.6919,12.4513
+carbs_sum_past_3h,Meal history,Sum of announced carbs over prior 3h (shifted 1),"[t-185m, t-5m]",float64,0.0,19.1471,30.0786
+carbs_sum_past_6h,Meal history,Sum of announced carbs over prior 6h (shifted 1),"[t-365m, t-5m]",float64,0.0,38.6818,44.189
+bolus_sum_past_1h,IOB proxy,Sum of prior boluses over last 1h (shifted 1),"[t-65m, t-5m]",float64,0.0,1.2454,3.656
+bolus_sum_past_3h,IOB proxy,Sum of prior boluses over last 3h (shifted 1),"[t-185m, t-5m]",float64,0.0,5.2249,8.8122
+bolus_sum_past_6h,IOB proxy,Sum of prior boluses over last 6h (shifted 1),"[t-365m, t-5m]",float64,0.0,10.2386,14.4859
+bolus_sum_past_24h,IOB proxy,Sum of prior boluses over last 24h (shifted 1),"[t-24h, t-5m]",float64,0.0,37.4737,45.3939
+bolus_count_past_6h,Bolus history,Count of prior bolus>0 events in last 6h (shifted 1),"[t-365m, t-5m]",float64,0.0,3.1704,2.1199
+prev_bolus_amount,Bolus history,Amount (U) of most recent strictly prior bolus>0,<t,float64,0.23,3.1764,4.6912
+mins_since_last_bolus,Bolus history,Minutes elapsed since most recent strictly prior bolus>0,<t,float64,0.23,137.3423,173.6266
+carb_ratio,Patient ratio,Expanding prior sum(carbs)/sum(meal_bolus) per patient (shifted 1),<t,float64,0.65,8.3521,3.5738
+correction_factor,Patient ratio,Expanding prior median (CGM-110)/bolus on corrections (shifted 1),<t,float64,0.51,120.0005,114.5122
+est_meal_bolus,Clinical estimate,carbs / prior carb_ratio (0 if carbs==0),<=t (prior ratio),float64,0.23,2.2107,4.4959
+est_corr_bolus,Clinical estimate,"max(CGM-110, 0) / prior correction_factor",<=t (prior ratio),float64,0.51,1.3911,2.3748
+patient_prior_bolus_med,Patient history,Expanding prior median bolus>0 per patient (shifted 1),<t,float64,0.23,2.654,3.1607
+patient_prior_bolus_mean,Patient history,Expanding prior mean bolus>0 per patient (shifted 1),<t,float64,0.23,3.2846,3.2401
+tod_med_bolus,Patient ToD,Expanding prior median bolus>0 in same 4h block per patient (shifted 1),<t (same 4h block),float64,1.32,2.7901,3.4434
+hour_sin,Cyclical time,sin(2*pi*fractional_hour/24),t,float64,0.0,-0.2243,0.6859
+hour_cos,Cyclical time,cos(2*pi*fractional_hour/24),t,float64,0.0,-0.2234,0.6553
+dow_sin,Cyclical time,sin(2*pi*dayofweek/7),t,float64,0.0,-0.0076,0.7068
+dow_cos,Cyclical time,cos(2*pi*dayofweek/7),t,float64,0.0,0.0214,0.7072
+is_weekend,Cyclical time,Binary indicator for Saturday/Sunday,t,float64,0.0,0.2904,0.454
+sleep_active_lag1,Prior activity,Control-IQ Sleep mode active at t-5m (shifted 1),t-5m,float64,0.0,0.059,0.2355
+sleep_frac_past_1h,Prior activity,Fraction of prior 1h in Sleep mode (shifted 1),"[t-65m, t-5m]",float64,0.0,0.0587,0.2233
+sleep_frac_past_6h,Prior activity,Fraction of prior 6h in Sleep mode (shifted 1),"[t-365m, t-5m]",float64,0.0,0.096,0.2466
+exercise_active_lag1,Prior activity,Control-IQ Exercise mode active at t-5m (shifted 1),t-5m,float64,0.0,0.0066,0.0811
+exercise_frac_past_1h,Prior activity,Fraction of prior 1h in Exercise mode (shifted 1),"[t-65m, t-5m]",float64,0.0,0.0066,0.0768
+exercise_frac_past_3h,Prior activity,Fraction of prior 3h in Exercise mode (shifted 1),"[t-185m, t-5m]",float64,0.0,0.0071,0.072
+exercise_frac_past_6h,Prior activity,Fraction of prior 6h in Exercise mode (shifted 1),"[t-365m, t-5m]",float64,0.0,0.0073,0.067
