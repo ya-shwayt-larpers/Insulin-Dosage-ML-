@@ -6,7 +6,7 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_s
                              roc_auc_score, confusion_matrix, ConfusionMatrixDisplay)
 from sklearn.model_selection import GroupKFold, cross_validate
 
-CLASSES = ["Low", "Medium", "High", "Very High"]   # fixed order used in every table and plot
+CLASSES = ["Low", "Medium", "High"]   # fixed order used in every table and plot
 RANDOM_STATE = 42
 N_SPLITS = 5
 PRIMARY_METRIC = "f1_macro"
