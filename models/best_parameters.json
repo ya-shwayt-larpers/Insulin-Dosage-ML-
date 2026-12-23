@@ -1,0 +1,18 @@
+{
+  "selection_stage": "Stage D",
+  "scaler": "RobustScaler()",
+  "selector": "SelectKBest()",
+  "sampler": "'passthrough'",
+  "knn_n_neighbors": 11,
+  "knn_weights": "uniform",
+  "knn_metric": "manhattan",
+  "knn_algorithm": "auto",
+  "gridsearch_best_params": {
+    "knn__metric": "manhattan",
+    "knn__n_neighbors": 11,
+    "knn__weights": "uniform",
+    "sampler": "passthrough",
+    "scaler": "RobustScaler()",
+    "selector": "SelectKBest()"
+  }
+}

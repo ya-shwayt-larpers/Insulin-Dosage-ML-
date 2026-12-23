@@ -1,0 +1,152 @@
+{
+  "model_name": "K-Nearest Neighbors (KNN)",
+  "project": "Insulin Dosage Level Classification (AZT1D)",
+  "run_id": "initial_run",
+  "run_dir": "/content/drive/MyDrive/ml project/insulin knn",
+  "split_source": "team reference patients, raw features (loader match: False)",
+  "actual_split_counts": {
+    "Train": {
+      "rows": 6553,
+      "patients": 16
+    },
+    "Val": {
+      "rows": 1159,
+      "patients": 2
+    },
+    "Test": {
+      "rows": 1926,
+      "patients": 5
+    }
+  },
+  "training_date_utc": "2026-12-23T17:59:28.460784+00:00",
+  "random_state": 42,
+  "original_feature_names": [
+    "CGM",
+    "carbs",
+    "cgm_missing_flag",
+    "cgm_above_target",
+    "cgm_delta_15m",
+    "cgm_delta_30m",
+    "cgm_delta_60m",
+    "cgm_mean_1h",
+    "cgm_std_1h",
+    "has_carbs",
+    "bolus_sum_3h",
+    "bolus_sum_24h",
+    "carbs_sum_3h",
+    "prev_bolus",
+    "carb_ratio",
+    "est_meal_bolus",
+    "patient_med_bolus",
+    "tod_med_bolus",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "sleep_prev",
+    "exercise_prev"
+  ],
+  "nonconstant_feature_names": [
+    "CGM",
+    "carbs",
+    "cgm_above_target",
+    "cgm_delta_15m",
+    "cgm_delta_30m",
+    "cgm_delta_60m",
+    "cgm_mean_1h",
+    "cgm_std_1h",
+    "has_carbs",
+    "bolus_sum_3h",
+    "bolus_sum_24h",
+    "carbs_sum_3h",
+    "prev_bolus",
+    "carb_ratio",
+    "est_meal_bolus",
+    "patient_med_bolus",
+    "tod_med_bolus",
+    "hour_sin",
+    "hour_cos",
+    "is_weekend",
+    "sleep_prev",
+    "exercise_prev"
+  ],
+  "feature_space_type": "select_k_best",
+  "selected_feature_names": [
+    "CGM",
+    "carbs",
+    "cgm_above_target",
+    "has_carbs",
+    "bolus_sum_24h",
+    "prev_bolus",
+    "carb_ratio",
+    "est_meal_bolus",
+    "patient_med_bolus",
+    "tod_med_bolus"
+  ],
+  "target_classes": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "probability_class_order": [
+    "High",
+    "Low",
+    "Medium"
+  ],
+  "library_versions": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "seaborn": "0.13.2",
+    "scikit-learn": "1.6.1",
+    "imbalanced-learn": "0.14.2",
+    "joblib": "1.6.0",
+    "in_colab": true
+  },
+  "best_hyperparameters": {
+    "selection_stage": "Stage D",
+    "scaler": "RobustScaler()",
+    "selector": "SelectKBest()",
+    "sampler": "'passthrough'",
+    "knn_n_neighbors": 11,
+    "knn_weights": "uniform",
+    "knn_metric": "manhattan",
+    "knn_algorithm": "auto",
+    "gridsearch_best_params": {
+      "knn__metric": "manhattan",
+      "knn__n_neighbors": 11,
+      "knn__weights": "uniform",
+      "sampler": "passthrough",
+      "scaler": "RobustScaler()",
+      "selector": "SelectKBest()"
+    }
+  },
+  "cv_results": {
+    "n_splits": 5,
+    "f1_macro_mean": 0.7323537314816895,
+    "f1_macro_std": 0.08390717307661573,
+    "accuracy_mean": 0.8184180409485933,
+    "precision_macro_mean": 0.7787308078711185,
+    "recall_macro_mean": 0.7180774797690479,
+    "roc_auc_ovr_mean": 0.8861974331167598
+  },
+  "validation_results": {
+    "model": "Tuned KNN (Validation)",
+    "accuracy": 0.734253666954271,
+    "precision_macro": 0.7098161854881763,
+    "recall_macro": 0.6310761361266545,
+    "f1_macro": 0.6035526803974538,
+    "recall_Low": 0.7732463295269169,
+    "recall_Medium": 0.15053763440860216,
+    "recall_High": 0.9694444444444444,
+    "roc_auc_ovr": 0.9149981887141293,
+    "fit_time_sec": 0.041169197999977314,
+    "predict_time_sec": 0.0408563709999612,
+    "predict_proba_time_sec": 0.03973378200004163,
+    "avg_predict_time_ms": 0.03525139861946609,
+    "avg_predict_proba_time_ms": 0.03428281449529045,
+    "model_size_kb": 1178.38671875
+  },
+  "test_evaluated": true,
+  "privacy_note": "KNN stores training instances internally; keep serialized artifact private."
+}
