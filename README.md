@@ -63,4 +63,4 @@ The majority-class baseline achieves a test macro F1 of 0.233.
 - The CV scores of the two rounds are not strictly comparable, because preprocessing was fitted differently.
 - The selected values lie at the edge of the grid (smallest `C`, largest weights), so a wider search is possible.
 - The validation set contains only two patients, so its scores are uncertain.
-- The test set was evaluated in both rounds, so the final test figures may be slightly optimistic.
+- The test set was evaluated in both rounds, so the final test figures may be slightly 
