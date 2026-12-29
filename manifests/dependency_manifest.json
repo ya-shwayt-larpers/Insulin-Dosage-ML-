@@ -1,0 +1,27 @@
+{
+  "api_runtime": {
+    "python": "3.12",
+    "requirements": "requirements/requirements_api.txt"
+  },
+  "ml_worker_sk161": {
+    "python": "3.12",
+    "scikit_learn": "1.6.1",
+    "requirements": "requirements/requirements_sk161.txt",
+    "models": [
+      "svm",
+      "nb",
+      "knn",
+      "rf"
+    ]
+  },
+  "ml_worker_sk190": {
+    "python": "3.13",
+    "scikit_learn": "1.9.0",
+    "requirements": "requirements/requirements_sk190.txt",
+    "models": [
+      "lr",
+      "dt"
+    ]
+  },
+  "node_required_at_runtime": false
+}

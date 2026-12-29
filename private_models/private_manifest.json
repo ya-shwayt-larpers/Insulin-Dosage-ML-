@@ -1,0 +1,76 @@
+{
+  "visibility": "PRIVATE_ACADEMIC_SUBMISSION",
+  "artifact_count": 10,
+  "artifacts": [
+    {
+      "model_id": "lr",
+      "role": "classifier",
+      "bundle_relative_path": "lr/model.joblib",
+      "size_bytes": 3649,
+      "sha256": "8bbe3ad6d2194a5abd2679a55bd89875759afee603f3753a8c02ef7ed0365d9e"
+    },
+    {
+      "model_id": "svm",
+      "role": "classifier",
+      "bundle_relative_path": "svm/model.joblib",
+      "size_bytes": 471027,
+      "sha256": "d120d2d7eed05f6abfffcc5db28f5b7170955ddd0294ac23af7353b34dc8c398"
+    },
+    {
+      "model_id": "svm",
+      "role": "external_imputer",
+      "bundle_relative_path": "svm/imputer.joblib",
+      "size_bytes": 1247,
+      "sha256": "8acaeee56c3a5914a864efcdd5d4f87d8ce3712cbb1bda9f734fa0b05fccd9f0"
+    },
+    {
+      "model_id": "svm",
+      "role": "external_scaler",
+      "bundle_relative_path": "svm/scaler.joblib",
+      "size_bytes": 1151,
+      "sha256": "d4a8dd32d721c50548873ef41cd8c8e80609790fdbfbbffce0ebb6161a3fb978"
+    },
+    {
+      "model_id": "dt",
+      "role": "classifier",
+      "bundle_relative_path": "dt/model.joblib",
+      "size_bytes": 3329,
+      "sha256": "6ed42496abee696505442d63e5724fd00f8d4d61658562f19884c6bb677077c1"
+    },
+    {
+      "model_id": "nb",
+      "role": "classifier",
+      "bundle_relative_path": "nb/model.joblib",
+      "size_bytes": 2682,
+      "sha256": "4c2445ddddd0b8de5f9ae6667c9714b0aec219a8b196a9c88aef94612fe87b66"
+    },
+    {
+      "model_id": "nb",
+      "role": "external_imputer",
+      "bundle_relative_path": "nb/imputer.joblib",
+      "size_bytes": 1391,
+      "sha256": "ba3fd2b7578b7e0f5bac03e4a9a759fa4a4e431014e5fb81043fd8dbe5160d14"
+    },
+    {
+      "model_id": "nb",
+      "role": "external_scaler",
+      "bundle_relative_path": "nb/scaler.joblib",
+      "size_bytes": 1151,
+      "sha256": "d4a8dd32d721c50548873ef41cd8c8e80609790fdbfbbffce0ebb6161a3fb978"
+    },
+    {
+      "model_id": "knn",
+      "role": "classifier",
+      "bundle_relative_path": "knn/model.joblib",
+      "size_bytes": 1206668,
+      "sha256": "88b092f04a38c2127284fec8bfc27adb2c560b691da0f681e62293b1c32740e2"
+    },
+    {
+      "model_id": "rf",
+      "role": "classifier",
+      "bundle_relative_path": "rf/model.joblib",
+      "size_bytes": 14569247,
+      "sha256": "9ee47726d57d6424a5c108a2dc1bd4e952d65cb0f430c6aa4c19417bbed8b2d8"
+    }
+  ]
+}

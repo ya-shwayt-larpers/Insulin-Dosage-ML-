@@ -1,0 +1,4 @@
+Islet — Insulin Dose Level Classification
+Release: 2.1.0 (Phase 9.1 — Final Reliability & Verified Academic Release)
+Archive: Islet_Final_Submission_v2_1.zip
+Deployment Mode: Localhost Only (http://localhost:8000)

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: islet
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: ISLET_ALLOW_REMOTE
+        value: "1"

@@ -1,0 +1,9 @@
+{
+  "relative_path": "evaluation/team_evaluation.json",
+  "sha256": "2c1eac24ba9b48dd2b1f2d55aa19bd1ad534f219a09bc1996a520fdbf51d9874",
+  "size_bytes": 182240,
+  "excluded_files": [
+    "patient_results.csv",
+    "test_predictions.csv"
+  ]
+}

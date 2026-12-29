@@ -1,0 +1,19 @@
+{
+  "name": "Islet \u2014 Insulin Dose Level Classification",
+  "version": "2.1.0",
+  "target_platform": "Windows 10/11 x64",
+  "deployment_mode": "localhost_only",
+  "url": "http://localhost:8000",
+  "primary_models": [
+    "lr",
+    "svm",
+    "dt",
+    "nb",
+    "knn",
+    "rf"
+  ],
+  "dashboard_sections": 10,
+  "ranking_criteria": 21,
+  "offline_runtime": true,
+  "release_archive": "Islet_Final_Submission_v2_1.zip"
+}

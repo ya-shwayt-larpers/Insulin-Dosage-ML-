@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "4.0",
+  "description": "Executable Draft 2020-12 JSON Schemas for all Phase 4 FastAPI responses. Rejects empty objects {}, missing probability keys, invalid batch states, and inconsistent error/success payloads.",
+  "$defs": {
+    "probabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Low", "Medium", "High"],
+      "properties": {
+        "Low": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "Medium": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "High": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+      }
+    },
+    "feature_preview_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["position", "name", "label", "value", "unit", "source", "explanation", "editable", "derived", "synthetic"],
+      "properties": {
+        "position": { "type": "integer", "minimum": 1, "maximum": 23 },
+        "name": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "unit": { "type": "string" },
+        "source": { "type": "string", "enum": ["user_input", "derived", "synthetic_profile", "advanced_override"] },
+        "explanation": { "type": "string" },
+        "editable": { "type": "boolean" },
+        "derived": { "type": "boolean" },
+        "synthetic": { "type": "boolean" }
+      }
+    },
+    "feature_preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["validated_inputs", "applied_overrides", "feature_sources", "feature_preview", "validation_warnings"],
+      "properties": {
+        "validated_inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["CGM", "carbs", "prev_bolus", "time_of_day"],
+          "properties": {
+            "CGM": { "type": "number" },
+            "carbs": { "type": "number", "minimum": 0.0 },
+            "prev_bolus": { "type": "number", "minimum": 0.0 },
+            "time_of_day": { "type": "string", "pattern": "^([01]\\d|2[0-3]):([0-5]\\d)$" }
+          }
+        },
+        "applied_overrides": { "type": "array", "items": { "type": "string" } },
+        "feature_sources": { "type": "object", "minProperties": 23, "maxProperties": 23 },
+        "feature_preview": { "type": "array", "minItems": 23, "maxItems": 23, "items": { "$ref": "#/$defs/feature_preview_item" } },
+        "validation_warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "error_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["success", "request_id", "error_code", "message"],
+      "properties": {
+        "success": { "const": false },
+        "request_id": { "type": "string", "minLength": 1 },
+        "error_code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "field": { "type": ["string", "null"] },
+        "model_id": { "type": ["string", "null"] }
+      }
+    },
+    "health_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "success", "request_id", "status", "api_version", "deployment_mode",
+        "total_primary_models", "ready_model_count", "workers", "models_available",
+        "evaluation_available", "synthetic_profiles_available", "startup_time_ms"
+      ],
+      "properties": {
+        "success": { "type": "boolean" },
+        "request_id": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["ready", "degraded", "unavailable"] },
+        "api_version": { "type": "string" },
+        "deployment_mode": { "const": "localhost" },
+        "total_primary_models": { "const": 6 },
+        "ready_model_count": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "workers": { "type": "object" },
+        "models_available": { "type": "object", "minProperties": 6, "maxProperties": 6 },
+        "evaluation_available": { "type": "boolean" },
+        "synthetic_profiles_available": { "type": "boolean" },
+        "startup_time_ms": { "type": "number", "minimum": 0.0 }
+      }
+    },
+    "models_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["success", "request_id", "primary_model_count", "models", "disclaimer"],
+      "properties": {
+        "success": { "const": true },
+        "request_id": { "type": "string", "minLength": 1 },
+        "primary_model_count": { "const": 6 },
+        "models": { "type": "array", "minItems": 6, "maxItems": 6 },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profiles_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["success", "request_id", "default_profile_id", "profile_count", "profiles", "advanced_settings_count", "advanced_settings", "disclaimer"],
+      "properties": {
+        "success": { "const": true },
+        "request_id": { "type": "string", "minLength": 1 },
+        "default_profile_id": { "const": "stable_history" },
+        "profile_count": { "const": 4 },
+        "profiles": { "type": "array", "minItems": 4, "maxItems": 4 },
+        "advanced_settings_count": { "const": 14 },
+        "advanced_settings": { "type": "array", "minItems": 14, "maxItems": 14 },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "feature_preview_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "success", "request_id", "schema_version", "validated_inputs", "profile_id",
+        "profile_display_name", "synthetic_context", "simulation_status",
+        "applied_overrides", "features", "feature_sources", "feature_preview",
+        "validation_warnings", "disclaimer"
+      ],
+      "properties": {
+        "success": { "const": true },
+        "request_id": { "type": "string", "minLength": 1 },
+        "schema_version": { "type": "string" },
+        "validated_inputs": { "type": "object" },
+        "profile_id": { "type": "string", "enum": ["stable_history", "rising_glucose", "falling_glucose", "recent_exercise"] },
+        "profile_display_name": { "type": "string" },
+        "synthetic_context": { "const": true },
+        "simulation_status": { "const": true },
+        "applied_overrides": { "type": "array", "items": { "type": "string" } },
+        "features": { "type": "object", "minProperties": 23, "maxProperties": 23 },
+        "feature_sources": { "type": "object", "minProperties": 23, "maxProperties": 23 },
+        "feature_preview": { "type": "array", "minItems": 23, "maxItems": 23, "items": { "$ref": "#/$defs/feature_preview_item" } },
+        "validation_warnings": { "type": "array", "items": { "type": "string" } },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "single_predict_success": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "request_id", "success", "model_id", "model_name",
+        "predicted_class", "probabilities", "predict_vs_argmax_agree",
+        "probability_tie", "inference_time_ms", "feature_source", "simulation_status",
+        "profile_id", "profile_display_name", "feature_preparation", "disclaimer"
+      ],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "request_id": { "type": "string", "minLength": 1 },
+        "success": { "const": true },
+        "model_id": { "type": "string", "enum": ["lr", "svm", "dt", "nb", "knn", "rf"] },
+        "model_name": { "type": "string", "minLength": 1 },
+        "predicted_class": { "type": "string", "enum": ["Low", "Medium", "High"] },
+        "probabilities": { "$ref": "#/$defs/probabilities" },
+        "predict_vs_argmax_agree": { "type": "boolean" },
+        "probability_tie": { "type": "boolean" },
+        "inference_time_ms": { "type": "number", "minimum": 0.0 },
+        "feature_source": { "const": "synthetic" },
+        "simulation_status": { "const": true },
+        "profile_id": { "type": "string", "enum": ["stable_history", "rising_glucose", "falling_glucose", "recent_exercise"] },
+        "profile_display_name": { "type": "string" },
+        "feature_preparation": { "$ref": "#/$defs/feature_preparation" },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    },
+    "batch_item": {
+      "type": "object",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version", "request_id", "success", "model_id", "model_name",
+            "predicted_class", "probabilities", "predict_vs_argmax_agree",
+            "probability_tie", "inference_time_ms", "feature_source", "simulation_status"
+          ],
+          "properties": {
+            "schema_version": { "type": "string" },
+            "request_id": { "type": "string", "minLength": 1 },
+            "success": { "const": true },
+            "model_id": { "type": "string", "enum": ["lr", "svm", "dt", "nb", "knn", "rf"] },
+            "model_name": { "type": "string" },
+            "predicted_class": { "type": "string", "enum": ["Low", "Medium", "High"] },
+            "probabilities": { "$ref": "#/$defs/probabilities" },
+            "predict_vs_argmax_agree": { "type": "boolean" },
+            "probability_tie": { "type": "boolean" },
+            "inference_time_ms": { "type": "number", "minimum": 0.0 },
+            "feature_source": { "const": "synthetic" },
+            "simulation_status": { "const": true }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["schema_version", "request_id", "success", "model_id", "error_code", "error_message"],
+          "properties": {
+            "schema_version": { "type": "string" },
+            "request_id": { "type": "string", "minLength": 1 },
+            "success": { "const": false },
+            "model_id": { "type": ["string", "null"] },
+            "error_code": { "type": "string", "minLength": 1 },
+            "error_message": { "type": "string", "minLength": 1 }
+          }
+        }
+      ]
+    },
+    "batch_predict_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version", "request_id", "operation", "status", "requested_models",
+        "succeeded_count", "failed_count", "total_time_ms", "feature_source",
+        "simulation_status", "results", "profile_id", "profile_display_name",
+        "feature_preparation", "disclaimer"
+      ],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "request_id": { "type": "string", "minLength": 1 },
+        "operation": { "const": "predict_all" },
+        "status": { "type": "string", "enum": ["ok", "partial", "error"] },
+        "requested_models": { "type": "array", "minItems": 6, "maxItems": 6, "uniqueItems": true },
+        "succeeded_count": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "failed_count": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "total_time_ms": { "type": "number", "minimum": 0.0 },
+        "feature_source": { "const": "synthetic" },
+        "simulation_status": { "const": true },
+        "results": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/batch_item" } },
+        "profile_id": { "type": "string", "enum": ["stable_history", "rising_glucose", "falling_glucose", "recent_exercise"] },
+        "profile_display_name": { "type": "string" },
+        "feature_preparation": { "$ref": "#/$defs/feature_preparation" },
+        "disclaimer": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

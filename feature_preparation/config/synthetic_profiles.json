@@ -1,0 +1,111 @@
+{
+  "schema_version": "3.0",
+  "default_profile_id": "stable_history",
+  "disclaimer": "All profiles are explicitly synthetic educational demonstration contexts. They contain zero real patient data and must never be used for clinical dosing.",
+  "profiles": [
+    {
+      "profile_id": "stable_history",
+      "display_name": "Stable History",
+      "description": "Synthetic demonstration context with relatively stable prior 1-hour glucose and routine daytime bolus history.",
+      "is_synthetic": true,
+      "assumptions": {
+        "window_policy": "prev_bolus is not automatically double-counted into bolus_sum_3h; current carbs are excluded from historical carbs_sum_3h.",
+        "cgm_mean_1h_rule": "CGM + cgm_mean_1h_offset (unless explicitly overridden in advanced_overrides)."
+      },
+      "context_values": {
+        "cgm_delta_15m": 0.0,
+        "cgm_delta_30m": 1.0,
+        "cgm_delta_60m": 2.0,
+        "cgm_mean_1h_offset": -1.0,
+        "cgm_std_1h": 5.0,
+        "bolus_sum_3h": 1.5,
+        "bolus_sum_24h": 22.0,
+        "carbs_sum_3h": 10.0,
+        "carb_ratio": 10.0,
+        "patient_med_bolus": 2.0,
+        "tod_med_bolus": 2.0,
+        "is_weekend": 0,
+        "sleep_prev": 0,
+        "exercise_prev": 0
+      }
+    },
+    {
+      "profile_id": "rising_glucose",
+      "display_name": "Rising Glucose",
+      "description": "Synthetic demonstration context with an upward 1-hour glucose trend and recent carbohydrate intake.",
+      "is_synthetic": true,
+      "assumptions": {
+        "window_policy": "prev_bolus is not automatically double-counted into bolus_sum_3h; current carbs are excluded from historical carbs_sum_3h.",
+        "cgm_mean_1h_rule": "CGM + cgm_mean_1h_offset (clamped >= 20.0 only if offset would push below physical floor; otherwise exact sum)."
+      },
+      "context_values": {
+        "cgm_delta_15m": 10.0,
+        "cgm_delta_30m": 18.0,
+        "cgm_delta_60m": 30.0,
+        "cgm_mean_1h_offset": -15.0,
+        "cgm_std_1h": 14.0,
+        "bolus_sum_3h": 1.0,
+        "bolus_sum_24h": 24.0,
+        "carbs_sum_3h": 25.0,
+        "carb_ratio": 10.0,
+        "patient_med_bolus": 2.2,
+        "tod_med_bolus": 2.4,
+        "is_weekend": 0,
+        "sleep_prev": 0,
+        "exercise_prev": 0
+      }
+    },
+    {
+      "profile_id": "falling_glucose",
+      "display_name": "Falling Glucose",
+      "description": "Synthetic demonstration context with a downward 1-hour glucose trend and higher recent 3-hour insulin history.",
+      "is_synthetic": true,
+      "assumptions": {
+        "window_policy": "prev_bolus is not automatically double-counted into bolus_sum_3h; current carbs are excluded from historical carbs_sum_3h.",
+        "cgm_mean_1h_rule": "CGM + cgm_mean_1h_offset (reflects higher prior 1h mean than current reading)."
+      },
+      "context_values": {
+        "cgm_delta_15m": -8.0,
+        "cgm_delta_30m": -15.0,
+        "cgm_delta_60m": -25.0,
+        "cgm_mean_1h_offset": 12.0,
+        "cgm_std_1h": 12.0,
+        "bolus_sum_3h": 3.0,
+        "bolus_sum_24h": 26.0,
+        "carbs_sum_3h": 0.0,
+        "carb_ratio": 11.0,
+        "patient_med_bolus": 2.0,
+        "tod_med_bolus": 1.8,
+        "is_weekend": 0,
+        "sleep_prev": 0,
+        "exercise_prev": 0
+      }
+    },
+    {
+      "profile_id": "recent_exercise",
+      "display_name": "Recent Exercise",
+      "description": "Synthetic demonstration context featuring prior exercise activity (exercise_prev = 1) and gentle downward glucose drift.",
+      "is_synthetic": true,
+      "assumptions": {
+        "window_policy": "prev_bolus is not automatically double-counted into bolus_sum_3h; current carbs are excluded from historical carbs_sum_3h.",
+        "cgm_mean_1h_rule": "CGM + cgm_mean_1h_offset (reflects gentle post-exercise downward drift)."
+      },
+      "context_values": {
+        "cgm_delta_15m": -4.0,
+        "cgm_delta_30m": -8.0,
+        "cgm_delta_60m": -14.0,
+        "cgm_mean_1h_offset": 7.0,
+        "cgm_std_1h": 11.0,
+        "bolus_sum_3h": 1.0,
+        "bolus_sum_24h": 18.0,
+        "carbs_sum_3h": 15.0,
+        "carb_ratio": 12.0,
+        "patient_med_bolus": 1.8,
+        "tod_med_bolus": 1.6,
+        "is_weekend": 0,
+        "sleep_prev": 0,
+        "exercise_prev": 1
+      }
+    }
+  ]
+}
